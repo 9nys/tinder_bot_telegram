@@ -2,9 +2,9 @@ from telegram.ext import ApplicationBuilder, MessageHandler, filters, CallbackQu
 
 from gpt import *
 from util import *
+import os
 
-TOKEN = "7858735109:AAEIsZRj8nwxHQCvmuzvm13fDQdonHrklxc"
-
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 # тут будемо писати наш код :)
 async def start(update, context):
     msg = load_message("main")
@@ -64,7 +64,6 @@ async def profile(update, context):
     msg = load_message("profile")
     await send_photo(update, context, "profile")
     await send_text(update, context, msg)
-
     dialog.user.clear()
     dialog.counter = 0
     await send_text(update, context, "Скільки вам років?")
@@ -73,7 +72,6 @@ async def profile(update, context):
 async def profile_dialog(update, context):
     text = update.message.text
     dialog.counter += 1
-
     if dialog.counter == 1:
         dialog.user["age"] = text
         await send_text(update, context, "Ким ви працюєте?")
